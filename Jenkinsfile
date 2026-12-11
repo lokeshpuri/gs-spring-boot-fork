@@ -8,7 +8,7 @@ pipeline{
     stages{
         stage('Build'){
             steps{
-                dir('intial'){
+                dir('initial'){
                     sh 'mvn clean package'
                 }
             }
