@@ -8,7 +8,7 @@ public class HelloController {
 
   @GetMapping("/")
   public String index() {
-    return "Hello Lokesh, Greetings from Spring Boot Automation test!";
+    return "Hello Lokesh, Greetings from Spring Boot Automation testj!";
   }
 
 }

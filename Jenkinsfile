@@ -13,6 +13,20 @@ pipeline{
                 }
             }
         }
+
+        stage('Code Analysis'){
+            steps{
+                dir('initial'){
+                    withSonarQubeEnv('sonar-server'){
+                        sh '''
+                        mvn sonar:sonar \
+                doc         -Dsonar.projectkey=SpringBoot-Project \
+                         Dsonar-.projectName=SpringBoot-Project
+                        '''
+                    }
+                }
+            }
+        }
     }
 
 }
