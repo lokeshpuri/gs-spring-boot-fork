@@ -19,7 +19,7 @@ pipeline{
                 dir('initial'){
                     withSonarQubeEnv('sonar-server'){
                         sh '''
-                        mvn sonar:sonar \
+                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
                 doc         -Dsonar.projectkey=SpringBoot-Project \
                          Dsonar-.projectName=SpringBoot-Project
                         '''
