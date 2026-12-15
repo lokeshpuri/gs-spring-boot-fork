@@ -19,6 +19,7 @@ pipeline{
                 dir('initial'){
                     withSonarQubeEnv('sonar-server'){
                         sh '''
+                         curl -sS -u "$SONAR_AUTH_TOKEN:" "$SONAR_HOST_URL/api/authentication/validate"
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
 -Dsonar.projectKey=SpringBoot-Project \
 -Dsonar.projectName=SpringBoot-Project \
