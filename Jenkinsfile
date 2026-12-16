@@ -45,7 +45,7 @@ fi
 
         stage('Archeive Artifact'){
             steps{
-                archeiveArtifacts artifacts: 'initial/target/*.jar', fingerprint:true
+                archiveArtifacts artifacts: 'initial/target/*.jar', fingerprint:true
             }
         }
     }
