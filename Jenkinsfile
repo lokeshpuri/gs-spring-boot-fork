@@ -48,6 +48,21 @@ fi
                 archiveArtifacts artifacts: 'initial/target/*.jar', fingerprint:true
             }
         }
+
+        stage('Docker Build'){
+            steps{
+                sh 'docker build -t springboot-app .'
+            }
+        }
+
+        stage('Deployment'){
+            steps{
+                sh '''
+                 docker rm -f springboot-container || true
+                 docker run -d --name springboot-container -p 8081:8080 springboot-app
+                 '''
+            }
+        }
     }
 
 }
