@@ -51,7 +51,9 @@ fi
 
         stage('Docker Build'){
             steps{
+                dir('initial'){
                 sh 'docker build -t springboot-app .'
+                }
             }
         }
 
